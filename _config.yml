@@ -1,0 +1,40 @@
+# Clinic blog served by GitHub Pages. Banyan publishes approved posts to
+# _articles/ through its GitHub App; nothing else writes here.
+title: "Upper Cervical Hawaii Blog"
+description: "Plain-language articles from Upper Cervical Hawaii."
+url: "https://flpontilho-sketch.github.io"
+baseurl: "/upper-cervical-hawaii-blog"
+lang: en-US
+clinic_site: "https://uppercervicalhawaii.com"
+clinic_name: "Upper Cervical Hawaii"
+timezone: "Pacific/Honolulu"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+
+collections:
+  articles:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      type: articles
+    values:
+      layout: article
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+
+feed:
+  collections:
+    articles:
+      path: "/feed.xml"
+
+exclude:
+  - README.md
